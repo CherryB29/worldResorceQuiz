@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>수능 세계지리 통계 퀴즈</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <style>
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            /* 부드러운 뉴모피즘 배경 색상 */
+            background-color: #e6ecf0;
+        }
+
+        /* 뉴모피즘 메인 프레임 */
+        .neo-frame {
+            background: #e6ecf0;
+            box-shadow: 18px 18px 36px #c4c9cc,
+                        -18px -18px 36px #ffffff;
+            border-radius: 36px;
+        }
+
+        /* 뉴모피즘 버튼 */
+        .neo-btn {
+            background: #e6ecf0;
+            box-shadow: 6px 6px 14px #c4c9cc,
+                        -6px -6px 14px #ffffff;
+            transition: all 0.2s ease-in-out;
+            color: #334155;
+        }
+
+        .neo-btn:active {
+            box-shadow: inset 4px 4px 8px #c4c9cc,
+                        inset -4px -4px 8px #ffffff;
+            transform: scale(0.98);
+        }
+
+        .mode-food {
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+        .mode-energy {
+            color: #4f46e5;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        .mode-livestock {
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+        .mode-all {
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        /* 선지 버튼 */
+        .option-btn {
+            background: #e6ecf0;
+            box-shadow: 5px 5px 12px #c5caed,
+                        -5px -5px 12px #ffffff;
+            transition: all 0.2s ease;
+            color: #334155;
+        }
+
+        .option-btn:active {
+            box-shadow: inset 3px 3px 6px #c5caed,
+                        inset -3px -3px 6px #ffffff;
+        }
+
+        .option-btn.correct {
+            background: #e6ecf0 !important;
+            box-shadow: inset 4px 4px 8px #bbf7d0,
+                        inset -4px -4px 8px #ffffff !important;
+            color: #15803d !important;
+            font-weight: 700;
+            border: 1px solid #4ade80;
+        }
+
+        .option-btn.wrong {
+            background: #e6ecf0 !important;
+            box-shadow: inset 4px 4px 8px #fecaca,
+                        inset -4px -4px 8px #ffffff !important;
+            color: #b91c1c !important;
+            font-weight: 700;
+            border: 1px solid #f87171;
+        }
+
+        /* 음각 프로그레스 트랙 */
+        .neo-progress-track {
+            background: #e6ecf0;
+            box-shadow: inset 2px 2px 5px #c4c9cc,
+                        inset -2px -2px 5px #ffffff;
+        }
+
+        /* 오답노트 커스텀 스크롤바 */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .screen-anim {
+            animation: neoFadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes neoFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center p-3 sm:p-0">
+
+    <div class="neo-frame w-full max-w-sm h-full max-h-[740px] flex flex-col relative overflow-hidden justify-between p-6">
+        
+        <!-- ================= 1. 홈 화면 ================= -->
+        <div id="home-screen" class="flex-1 flex flex-col justify-between py-2 screen-anim">
+            <div class="text-center pt-4">
+                <span class="inline-block px-3 py-1 bg-[#e6ecf0] text-slate-500 rounded-full text-[11px] font-semibold tracking-tight shadow-[inset_2px_2px_4px_#c4c9cc,inset_-2px_-2px_4px_#ffffff] mb-3">수능/평가원 통계 암기</span>
+                <h1 class="text-2xl font-bold text-slate-800 tracking-tight">수능 세계지리</h1>
+                <p class="text-slate-500 text-xs mt-1 font-normal">생산 · 소비 · 수출 · 사육 순위</p>
+            </div>
+
+            <div class="space-y-3.5 my-auto">
+                <button onclick="startQuiz('food')" class="neo-btn mode-food w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-between px-6">
+                    <span>🌾 식량 자원</span>
+                    <span class="text-xs opacity-70 font-normal">10문항</span>
+                </button>
+                
+                <button onclick="startQuiz('energy')" class="neo-btn mode-energy w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-between px-6">
+                    <span>⚡ 에너지 자원</span>
+                    <span class="text-xs opacity-70 font-normal">10문항</span>
+                </button>
+
+                <button onclick="startQuiz('livestock')" class="neo-btn mode-livestock w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-between px-6">
+                    <span>🐄 가축 순위</span>
+                    <span class="text-xs opacity-70 font-normal">10문항</span>
+                </button>
+
+                <button onclick="startQuiz('all')" class="neo-btn mode-all w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-between px-6 mt-2">
+                    <span>🔥 종합 퀴즈</span>
+                    <span class="text-xs opacity-70 font-normal">랜덤 10문항</span>
+                </button>
+            </div>
+
+            <div class="text-center pt-2">
+                <p class="text-[10px] text-slate-400 font-medium">출처: UN FAO & EI Statistical Review (수능 기출 기준)</p>
+            </div>
+        </div>
+
+        <!-- ================= 2. 퀴즈 화면 ================= -->
+        <div id="quiz-screen" class="hidden flex-1 flex flex-col justify-between py-2 screen-anim">
+            <div>
+                <div class="flex justify-between items-center mb-4">
+                    <button onclick="goHome()" class="text-slate-400 hover:text-slate-600 transition-colors p-1 -ml-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <span id="category-badge" class="px-3 py-1 bg-[#e6ecf0] text-slate-700 rounded-full text-[11px] font-semibold shadow-[inset_2px_2px_4px_#c4c9cc,inset_-2px_-2px_4px_#ffffff]">카테고리</span>
+                    <span class="text-xs font-bold text-slate-400 tracking-wider" id="quiz-progress">1 / 10</span>
+                </div>
+
+                <div class="w-full h-2 rounded-full neo-progress-track overflow-hidden p-0.5">
+                    <div id="progress-bar" class="bg-slate-700 h-full rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- 질문 -->
+            <div class="my-auto py-3">
+                <h2 id="question-text" class="text-lg font-bold text-slate-800 text-center leading-snug break-keep">
+                    질문 텍스트가 표시됩니다.
+                </h2>
+            </div>
+
+            <!-- 선택지 -->
+            <div id="options-container" class="space-y-3 mb-2">
+                <!-- JS 생성 -->
+            </div>
+
+            <div class="text-center pt-2">
+                <p class="text-[10px] text-slate-400 font-medium">출처: UN FAO & EI Statistical Review (수능 기출 기준)</p>
+            </div>
+        </div>
+
+        <!-- ================= 3. 결과 화면 ================= -->
+        <div id="result-screen" class="hidden flex-1 flex flex-col justify-between py-2 text-center screen-anim">
+            <div class="pt-4">
+                <span class="inline-block px-3 py-1 bg-[#e6ecf0] text-slate-600 rounded-full text-xs font-semibold shadow-[inset_2px_2px_4px_#c4c9cc,inset_-2px_-2px_4px_#ffffff]">QUIZ RESULT</span>
+                <h2 class="text-2xl font-bold text-slate-800 mt-2">최종 점수</h2>
+            </div>
+
+            <div class="my-auto py-2">
+                <div class="text-6xl font-black text-slate-800 tracking-tight" id="result-score">100</div>
+                <p id="result-feedback" class="text-xs font-semibold text-slate-500 mt-2">수능 1등급 확실합니다!</p>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="showReview()" class="neo-btn w-full py-3.5 rounded-2xl font-semibold text-slate-800 text-sm">
+                    📖 오답 확인하기
+                </button>
+                <button onclick="retryQuiz()" class="neo-btn mode-food w-full py-3.5 rounded-2xl font-semibold text-sm">
+                    다시 풀기
+                </button>
+                <button onclick="goHome()" class="neo-btn w-full py-3.5 rounded-2xl font-semibold text-slate-700 text-sm">
+                    메인으로
+                </button>
+            </div>
+
+            <div class="text-center pt-2">
+                <p class="text-[10px] text-slate-400 font-medium">출처: UN FAO & EI Statistical Review (수능 기출 기준)</p>
+            </div>
+        </div>
+
+        <!-- ================= 4. 오답 노트 화면 ================= -->
+        <div id="review-screen" class="hidden flex-1 flex flex-col justify-between py-2 screen-anim h-full">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-base font-bold text-slate-800">오답 및 해설 노트</h2>
+                <button onclick="backToResult()" class="text-xs font-semibold text-slate-600 bg-[#e6ecf0] px-3 py-1 rounded-full shadow-[3px_3px_6px_#c4c9cc,-3px_-3px_6px_#ffffff] active:shadow-[inset_2px_2px_4px_#c4c9cc]">닫기</button>
+            </div>
+
+            <div id="review-list" class="flex-1 overflow-y-auto custom-scroll space-y-3.5 pr-1 my-2">
+                <!-- JS 생성 -->
+            </div>
+
+            <div class="text-center pt-1">
+                <p class="text-[10px] text-slate-400 font-medium">출처: UN FAO & EI Statistical Review (수능 기출 기준)</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 평가원/수능 완벽 검증 퀴즈 DB
+        // 에너지 자원: 대륙(생산, 소비), 국가(생산, 소비, 수출)로 제한 (매장량 문제 완전히 제거)
+        const quizData = {
+            food: [
+                { q: "쌀 생산량 1, 2위 국가는?", options: ["중국, 인도", "인도, 중국", "중국, 태국", "인도, 베트남"], answer: 0, reason: "쌀 생산량 1위는 중국(약 2.1억 톤), 2위는 인도(약 1.9억 톤)입니다." },
+                { q: "쌀 수출량 1, 2위 국가는?", options: ["인도, 태국", "중국, 인도", "태국, 베트남", "인도, 베트남"], answer: 0, reason: "쌀은 생산 1위가 중국이지만 자국 소비가 많고, 수출 1위는 인도, 2위는 태국입니다." },
+                { q: "밀 생산량 1, 2, 3위 국가는?", options: ["중국, 인도, 러시아", "러시아, 미국, 중국", "중국, 미국, 인도", "인도, 중국, 미국"], answer: 0, reason: "밀 생산량은 중국 > 인도 > 러시아 순입니다." },
+                { q: "밀 수출량 1, 2위 국가는?", options: ["러시아, 호주", "미국, 러시아", "호주, 캐나다", "중국, 인도"], answer: 0, reason: "밀 수출량 1위는 러시아, 2위는 호주(또는 미국)로 신대륙/다량 수출국 중심입니다." },
+                { q: "옥수수 생산량 1, 2위 국가는?", options: ["미국, 중국", "중국, 미국", "미국, 브라질", "브라질, 중국"], answer: 0, reason: "옥수수 생산량 1위는 미국(약 3.8억 톤), 2위는 중국(약 2.8억 톤)입니다." },
+                { q: "옥수수 수출량 1, 2위 국가는?", options: ["미국, 브라질", "브라질, 미국", "미국, 아르헨티나", "중국, 브라질"], answer: 0, reason: "옥수수 수출은 미국과 브라질이 1, 2위를 다툽니다." },
+                { q: "3대 식량 작물 중 전 세계 총 생산량이 가장 많은 작물은?", options: ["옥수수", "밀", "쌀", "대두"], answer: 0, reason: "총 생산량은 옥수수(약 12억 톤) > 밀(약 7.8억 톤) > 쌀(약 5.2억 톤) 순입니다." },
+                { q: "3대 식량 작물 중 국제 이동량(수출량)이 가장 많은 작물은?", options: ["옥수수", "밀", "쌀", "콩"], answer: 0, reason: "국제 이동량 순위는 옥수수 > 밀 > 쌀 순서입니다." },
+                { q: "3대 식량 작물 중 자국 소비 비율이 가장 높아 이동량이 가장 적은 작물은?", options: ["쌀", "밀", "옥수수", "보리"], answer: 0, reason: "쌀은 주로 아시아 계절풍 기후지역 자국에서 대다수 소비됩니다." },
+                { q: "아시아 대륙에서 생산량이 가장 많은 식량 작물은?", options: ["쌀", "밀", "옥수수", "콩"], answer: 0, reason: "아시아 대륙은 전 세계 쌀 생산량의 90% 이상을 차지합니다." },
+                { q: "아메리카 대륙에서 생산량이 가장 많은 식량 작물은?", options: ["옥수수", "밀", "쌀", "수수"], answer: 0, reason: "아메리카 대륙(미국, 브라질)은 옥수수의 최대 생산지입니다." },
+                { q: "유럽 대륙에서 생산량이 가장 많은 식량 작물은?", options: ["밀", "옥수수", "쌀", "보리"], answer: 0, reason: "유럽은 냉온대 기후 특성상 밀 생산량이 가장 많습니다." }
+            ],
+            energy: [
+                { q: "석탄 생산량 1, 2위 국가는?", options: ["중국, 인도", "인도, 중국", "미국, 호주", "중국, 인도네시아"], answer: 0, reason: "석탄 생산량 1위는 중국(전 세계 50% 이상), 2위는 인도입니다." },
+                { q: "석탄 수출량 1, 2위 국가는?", options: ["인도네시아, 호주", "호주, 인도네시아", "중국, 인도", "러시아, 호주"], answer: 0, reason: "석탄 수출 1위는 인도네시아, 2위는 호주입니다." },
+                { q: "석탄 소비량 1, 2위 국가는?", options: ["중국, 인도", "미국, 중국", "인도, 중국", "중국, 러시아"], answer: 0, reason: "석탄 소비량은 막대한 인구와 산업지대를 가진 중국, 인도가 1, 2위입니다." },
+                { q: "석유 생산량 1, 2, 3위 국가는?", options: ["미국, 사우디아라비아, 러시아", "사우디아라비아, 미국, 러시아", "러시아, 미국, 사우디아라비아", "미국, 러시아, 이란"], answer: 0, reason: "석유 생산량 1위는 미국, 2위는 사우디아라비아, 3위는 러시아입니다." },
+                { q: "석유 수출량 1, 2위 국가는?", options: ["사우디아라비아, 러시아", "미국, 사우디아라비아", "러시아, 이라크", "사우디아라비아, 미국"], answer: 0, reason: "석유 수출량 1위는 사우디아라비아, 2위는 러시아입니다." },
+                { q: "석유 소비량 1, 2위 국가는?", options: ["미국, 중국", "중국, 미국", "미국, 인도", "사우디아라비아, 미국"], answer: 0, reason: "석유 소비량 1위는 미국, 2위는 중국입니다." },
+                { q: "천연가스 생산량 1, 2위 국가는?", options: ["미국, 러시아", "러시아, 미국", "미국, 카타르", "카타르, 이란"], answer: 0, reason: "천연가스 생산량 1위는 미국(셰일가스), 2위는 러시아입니다." },
+                { q: "천연가스 수출량 1, 2위 국가는?", options: ["러시아, 카타르", "미국, 호주", "카타르, 미국", "러시아, 호주"], answer: 0, reason: "천연가스 수출 1위는 러시아, 2위는 카타르(또는 호주/미국) 순입니다." },
+                { q: "천연가스 소비량 1, 2위 국가는?", options: ["미국, 러시아", "러시아, 미국", "중국, 미국", "미국, 중국"], answer: 0, reason: "천연가스 소비량 1위는 미국, 2위는 러시아입니다." },
+                { q: "아시아 대륙에서 생산량이 가장 많은 1차 에너지는?", options: ["석탄", "석유", "천연가스", "수력"], answer: 0, reason: "아시아 대륙(중국, 인도, 인도네시아 등)은 석탄 생산량이 독보적 1위입니다." },
+                { q: "아시아 대륙에서 소비량이 가장 많은 1차 에너지는?", options: ["석탄", "석유", "천연가스", "수력"], answer: 0, reason: "아시아 대륙은 전 세계 석탄 소비의 대다수를 차지하여 소비량 1위도 석탄입니다." },
+                { q: "서남아시아 대륙에서 생산량이 가장 많은 1차 에너지는?", options: ["석유", "천연가스", "석탄", "원자력"], answer: 0, reason: "서남아시아(중동) 대륙은 석유 생산량이 가장 많습니다." },
+                { q: "북아메리카 대륙에서 생산량이 가장 많은 1차 에너지는?", options: ["천연가스", "석탄", "원자력", "수력"], answer: 0, reason: "미국의 셰일가스 개발로 북아메리카는 천연가스와 석유 생산이 매우 많습니다." }
+            ],
+            livestock: [
+                { q: "소 사육 두수 1, 2위 국가는?", options: ["인도, 브라질", "브라질, 인도", "중국, 미국", "인도, 미국"], answer: 0, reason: "소 사육 두수 1위는 인도(약 3억 마리), 2위는 브라질입니다." },
+                { q: "소 사육 두수 3, 4위 국가는?", options: ["중국, 미국", "미국, 중국", "브라질, 아르헨티나", "호주, 인도"], answer: 0, reason: "소 사육 두수는 인도 > 브라질 > 중국 > 미국 순입니다." },
+                { q: "돼지 사육 두수 1, 2위 국가는?", options: ["중국, 브라질", "미국, 중국", "중국, 미국", "브라질, 미국"], answer: 0, reason: "돼지 사육 두수 1위는 중국(전 세계의 약 45~50%), 2위는 브라질입니다." },
+                { q: "양 사육 두수 1, 2, 3위 국가는?", options: ["중국, 인도, 호주", "호주, 중국, 인도", "인도, 호주, 중국", "중국, 호주, 뉴질랜드"], answer: 0, reason: "양 사육 두수는 중국 > 인도 > 호주 순입니다." },
+                { q: "아시아 대륙에서 사육 두수가 가장 많은 가축은?", options: ["돼지", "소", "양", "말"], answer: 0, reason: "아시아(특히 중국)는 전 세계 돼지 사육의 절반 가량을 차지합니다." },
+                { q: "아메리카 대륙에서 사육 두수가 가장 많은 가축은?", options: ["소", "돼지", "양", "닭"], answer: 0, reason: "아메리카(브라질, 미국, 아르헨티나)는 소 사육 두수가 매우 많습니다." },
+                { q: "오세아니아 대륙에서 사육 두수가 가장 많은 가축은?", options: ["양", "소", "돼지", "말"], answer: 0, reason: "오세아니아(호주, 뉴질랜드)는 건조/반건조 기후 특성상 양 사육 두수가 소보다 많습니다." },
+                { q: "전 세계 총 사육 두수가 가장 많은 가축은? (소, 돼지, 양 중)", options: ["소", "양", "돼지", "말"], answer: 0, reason: "3대 가축 중 총 사육 두수는 소(약 15억 마리) > 양(약 12억 마리) > 돼지(약 9억 마리) 순입니다." },
+                { q: "단일 국가가 전 세계 사육 두수의 약 50%를 독점하는 가축과 국가는?", options: ["돼지 - 중국", "소 - 인도", "양 - 호주", "소 - 브라질"], answer: 0, reason: "중국은 전 세계 돼지 사육 두수의 약 절반을 차지합니다." }
+            ]
+        };
+
+        let currentMode = '';
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isProcessingClick = false;
+        let userAnswers = [];
+
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const reviewScreen = document.getElementById('review-screen');
+        
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const quizProgress = document.getElementById('quiz-progress');
+        const progressBar = document.getElementById('progress-bar');
+        const categoryBadge = document.getElementById('category-badge');
+        const resultScore = document.getElementById('result-score');
+        const resultFeedback = document.getElementById('result-feedback');
+        const reviewList = document.getElementById('review-list');
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function triggerAnimation(el) {
+            el.classList.remove('screen-anim');
+            void el.offsetWidth;
+            el.classList.add('screen-anim');
+        }
+
+        function startQuiz(mode) {
+            currentMode = mode;
+            score = 0;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            
+            if (mode === 'all') {
+                const allQuestions = [];
+                Object.keys(quizData).forEach(cat => {
+                    quizData[cat].forEach(item => {
+                        const label = cat === 'food' ? '식량 자원' : cat === 'energy' ? '에너지 자원' : '가축';
+                        allQuestions.push({...item, categoryLabel: label});
+                    });
+                });
+                questions = shuffleArray(allQuestions).slice(0, 10);
+            } else {
+                const label = mode === 'food' ? '식량 자원' : mode === 'energy' ? '에너지 자원' : '가축 순위';
+                questions = JSON.parse(JSON.stringify(quizData[mode])).map(q => ({...q, categoryLabel: label}));
+                questions = shuffleArray(questions);
+            }
+
+            questions.forEach(q => {
+                const correctAnswerText = q.options[q.answer];
+                q.options = shuffleArray([...q.options]);
+                q.answer = q.options.indexOf(correctAnswerText);
+            });
+
+            homeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            triggerAnimation(quizScreen);
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isProcessingClick = false;
+            const currentQ = questions[currentQuestionIndex];
+            
+            categoryBadge.innerText = currentQ.categoryLabel;
+            questionText.innerText = currentQ.q;
+            quizProgress.innerText = `${currentQuestionIndex + 1} / 10`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / 10) * 100}%`;
+
+            optionsContainer.innerHTML = '';
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full px-5 py-3.5 rounded-2xl text-sm font-semibold text-center focus:outline-none";
+                btn.innerText = opt;
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, btnElement) {
+            if (isProcessingClick) return;
+            isProcessingClick = true;
+
+            const currentQ = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.answer;
+
+            userAnswers.push({
+                question: currentQ.q,
+                options: currentQ.options,
+                selected: selectedIndex,
+                answer: currentQ.answer,
+                reason: currentQ.reason,
+                isCorrect: isCorrect
+            });
+
+            const allButtons = optionsContainer.querySelectorAll('button');
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === currentQ.answer) {
+                    btn.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.style.opacity = '0.4';
+                }
+            });
+
+            if (isCorrect) score += 10;
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < 10) {
+                    triggerAnimation(quizScreen);
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 700);
+        }
+
+        function showResult() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            triggerAnimation(resultScreen);
+            
+            resultScore.innerText = score;
+            if(score === 100) resultFeedback.innerText = "수능 1등급 확실합니다! 🏆";
+            else if(score >= 80) resultFeedback.innerText = "아주 뛰어난 통계 암기력입니다! 👏";
+            else if(score >= 60) resultFeedback.innerText = "오답 노트를 확인해 약점을 보완하세요 📚";
+            else resultFeedback.innerText = "개념과 순위를 다시 한번 복습하세요! 💪";
+        }
+
+        function showReview() {
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.remove('hidden');
+            triggerAnimation(reviewScreen);
+
+            reviewList.innerHTML = '';
+
+            userAnswers.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl text-left text-xs neo-btn ${item.isCorrect ? 'border-l-4 border-green-500' : 'border-l-4 border-red-500'}`;
+
+                const qTitle = document.createElement('div');
+                qTitle.className = "font-bold text-slate-800 text-sm mb-2";
+                qTitle.innerText = `${index + 1}. ${item.question}`;
+
+                const myAns = document.createElement('div');
+                myAns.className = `font-semibold ${item.isCorrect ? 'text-green-700' : 'text-red-600'}`;
+                myAns.innerText = `내가 고른 답: ${item.options[item.selected]} ${item.isCorrect ? '⭕' : '❌'}`;
+
+                const correctAns = document.createElement('div');
+                correctAns.className = "font-semibold text-slate-700 mt-0.5";
+                correctAns.innerText = `정답: ${item.options[item.answer]}`;
+
+                const reason = document.createElement('div');
+                reason.className = "mt-2 pt-2 border-t border-slate-300 text-slate-600 text-[11px] leading-relaxed";
+                reason.innerText = `💡 근거: ${item.reason}`;
+
+                card.appendChild(qTitle);
+                card.appendChild(myAns);
+                if (!item.isCorrect) card.appendChild(correctAns);
+                card.appendChild(reason);
+
+                reviewList.appendChild(card);
+            });
+        }
+
+        function backToResult() {
+            reviewScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            triggerAnimation(resultScreen);
+        }
+
+        function retryQuiz() {
+            startQuiz(currentMode);
+        }
+
+        function goHome() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            triggerAnimation(homeScreen);
+        }
+    </script>
+</body>
+</html>
+```
